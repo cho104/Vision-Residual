@@ -1,0 +1,75 @@
+paths:
+  root: .
+  data_dir: data
+  eval_pack_dir: data/eval_pack
+  phase3_train_dir: data/phase3_train
+  cache_dir: cache
+  eval_features_dir: cache/eval_features
+  phase3_features_dir: cache/phase3_features
+  ftheta_features_dir: cache/ftheta_features
+  checkpoints_dir: checkpoints
+  outputs_dir: outputs
+  external_dir: external
+
+models:
+  vlm_main: Qwen/Qwen2.5-VL-7B-Instruct
+  vlm_small: Qwen/Qwen2.5-VL-3B-Instruct
+  siglip: google/siglip2-so400m-patch14-384
+  dino: facebook/dinov2-large
+  fastsam: FastSAM-s.pt
+  flux_schnell: black-forest-labs/FLUX.1-schnell
+
+datasets:
+  comprecap_hf: FanLu31/CompreCap
+  capsbench_hf: playgroundai/CapsBench
+  docci_hf: not-lain/docci
+  coco_hf: lmms-lab/COCO-Caption2017
+  amber_gdrive_id: 1MaCHgtupcZUjf007anNl4_MV0o4DjXvl
+  rico_flash_gdrive_id: 1NYv4Oo69rLIM8CuPvkcg1yZGxCWAEAHi
+
+counts:
+  comprecap_eval: 560
+  amber_eval: 300
+  capsbench_eval: 200
+  ftheta_train: 16000
+  phase3_train: 2500
+  rico_diffusion_anchor: 100
+
+stage1:
+  max_regions: 24
+  min_area_frac: 0.005
+  max_area_frac: 0.65
+  nms_iou: 0.55
+  raw_grid_size: 6
+  max_image_side: 1024
+
+residual:
+  max_rounds: 3
+  top_k_crops: 2
+  tau_hall_default: 0.96
+  eps_default: 0.04
+
+vllm:
+  main_ports: [18100, 18101, 18102, 18103, 18104, 18105]
+  all_ports: [18100, 18101, 18102, 18103, 18104, 18105, 18106, 18107]
+  gpu_memory_utilization: 0.85
+  max_model_len: 4096
+  max_concurrent_per_server: 16
+
+ftheta:
+  d_model: 512
+  n_heads: 8
+  n_layers: 4
+  epochs: 15
+  batch_size: 128
+  lr: 3.0e-4
+
+distill:
+  lora_r: 16
+  lora_alpha: 32
+  sft_epochs: 2
+  sft_lr: 1.0e-4
+  dpo_epochs: 1
+  dpo_lr: 2.0e-5
+  dpo_beta: 0.1
+  max_pixels: 262144

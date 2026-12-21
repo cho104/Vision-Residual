@@ -1,0 +1,34 @@
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+
+# Downloads, checkpoints, external clones, and logs
+/cache/
+/checkpoints/
+/data/
+/external/
+/logs/
+
+# Curated results and pilot inputs
+/outputs/*
+!/outputs/metrics/
+/outputs/metrics/*
+!/outputs/metrics/all_metrics.json
+!/outputs/visuals/
+/outputs/visuals/*
+!/outputs/visuals/figure1_pipeline.png
+!/outputs/visuals/figure2_speed_vs_quality.png
+!/outputs/visuals/figure3_rate_distortion.png
+!/outputs/reconstruction_pilot/
+/outputs/reconstruction_pilot/*
+!/outputs/reconstruction_pilot/prompts.json
+!/outputs/reconstruction_pilot/scores.csv
+!/outputs/reconstruction_pilot/run.py
+
+# Local course submission and reversible cleanup
+/report/
+/.local_archive/
