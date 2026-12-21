@@ -13,7 +13,7 @@ Can a captioning model recover missed visual information by inspecting selected 
 
 For normalized region embedding $v_i$, saliency $s_i$, and an orthonormal basis $U$ for the span of the current caption's sentence embeddings, the analytic score is $s_i\lVert (I-UU^\top)v_i\rVert_2$. The engine recomputes this score from the original embedding. The captioner still sees real image crops. The learned selector was trained on masked DOCCI sentences using labels that combine text matching and a saliency threshold.
 
-[Pipeline diagram](outputs/visuals/figure1_pipeline.png) · [Configuration](config.yaml) · [Experimental report](final_report.md) · [Saved aggregate scores](outputs/metrics/all_metrics.json)
+[Pipeline diagram](outputs/visuals/figure1_pipeline.png) · [Configuration](config.yaml) · [Experimental report](202555439_ChiohLee.pdf) · [Saved aggregate scores](outputs/metrics/all_metrics.json)
 
 ## Results
 
